@@ -1,502 +1,346 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alejandro Saez | Ingeniero de Software</title>
-    <link rel="icon" type="image/x-icon" href="/static/LogoAZ.ico">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alejandro Sáez</title>
+<meta name="description" content="Alejandro Sáez Soladana, ingeniero de software y estudiante del máster en IA aplicada de la Universidad de Alcalá. Aprendizaje por refuerzo, redes neuronales desde cero y otros proyectos.">
+<link rel="alternate" hreflang="es" href="https://asaezs.github.io/">
+<link rel="alternate" hreflang="en" href="https://asaezs.github.io/en.html">
+<link rel="icon" type="image/x-icon" href="static/LogoAZ.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f3ec;
+  --paper-2: #ece7db;
+  --ink: #1d1c1a;
+  --ink-soft: #55524b;
+  --ink-faint: #8a857a;
+  --rule: #d6d0c2;
+  --accent: #a8431f;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161513;
+    --paper-2: #201f1c;
+    --ink: #e9e5dc;
+    --ink-soft: #b3ada1;
+    --ink-faint: #7f7a70;
+    --rule: #34322d;
+    --accent: #e08a62;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+img, video { max-width: 100%; display: block; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+header.top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 28px 0 0; gap: 16px; flex-wrap: wrap;
+}
+.top .mark { font-family: var(--serif); font-size: 20px; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+.top nav a { color: var(--ink-soft); text-decoration: none; }
+.top nav a:hover { color: var(--accent); }
+.top nav a.lang { font-family: var(--mono); font-size: 13px; border: 1px solid var(--rule); padding: 1px 7px; border-radius: 3px; }
+
+.intro {
+  display: grid; grid-template-columns: 1fr 168px; gap: 40px; align-items: start;
+  padding: 72px 0 56px; border-bottom: 1px solid var(--rule);
+}
+.intro h1 {
+  font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.15;
+  margin: 0 0 24px; letter-spacing: -0.01em;
+}
+.intro p { margin: 0 0 16px; color: var(--ink-soft); }
+.intro p strong { color: var(--ink); font-weight: 500; }
+.intro .photo { width: 168px; height: 210px; object-fit: cover; border-radius: 3px; filter: saturate(0.85); }
+.status {
+  display: inline-block; margin-top: 8px; font-size: 15px; color: var(--ink);
+  border-left: 2px solid var(--accent); padding-left: 12px;
+}
+
+section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+section:last-of-type { border-bottom: 0; }
+h2 {
+  font-family: var(--serif); font-weight: 400; font-style: italic;
+  font-size: 26px; margin: 0 0 32px; color: var(--ink);
+}
+h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.25; margin: 0 0 6px; }
+.meta { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); margin: 0 0 18px; letter-spacing: 0.02em; }
+
+.feature { margin-bottom: 64px; }
+.feature:last-child { margin-bottom: 0; }
+.feature p { margin: 0 0 16px; }
+figure { margin: 24px 0 28px; }
+figure video, figure img { width: 100%; border-radius: 3px; background: #000; }
+figure.light img { background: #fff; padding: 12px; border: 1px solid var(--rule); }
+figcaption { font-size: 14px; color: var(--ink-faint); margin-top: 10px; }
+
+.numbers {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin: 28px 0;
+}
+.numbers div { padding: 16px 0; }
+.numbers div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.numbers b { display: block; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; }
+.numbers span { font-size: 14px; color: var(--ink-soft); }
+
+ol.log { list-style: none; padding: 0; margin: 8px 0 24px; counter-reset: v; }
+ol.log li { position: relative; padding: 0 0 14px 56px; }
+ol.log li::before {
+  position: absolute; left: 0; top: 2px;
+  font-family: var(--mono); font-size: 13px; color: var(--accent);
+}
+ol.log li:nth-child(1)::before { content: "v1"; }
+ol.log li:nth-child(2)::before { content: "v2"; }
+ol.log li:nth-child(3)::before { content: "v3"; }
+ol.log li:nth-child(4)::before { content: "v3b"; }
+ol.log li:nth-child(5)::before { content: "v4–5"; }
+
+.tags { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); margin-top: 4px; }
+
+.list { margin: 0; padding: 0; list-style: none; }
+.list li {
+  display: grid; grid-template-columns: 120px 1fr; gap: 24px;
+  padding: 18px 0; border-top: 1px solid var(--rule);
+}
+.list li:first-child { border-top: 0; padding-top: 0; }
+.list .when { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); padding-top: 4px; }
+.list h4 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 0 0 4px; line-height: 1.3; }
+.list p { margin: 0; color: var(--ink-soft); }
+.list p.tags { margin-top: 8px; color: var(--ink-faint); }
+.list .where { color: var(--ink-soft); font-size: 15px; margin-bottom: 6px; }
+
+.skills { display: grid; grid-template-columns: 160px 1fr; gap: 10px 24px; margin: 0; }
+.skills dt { font-size: 15px; color: var(--ink-faint); }
+.skills dd { margin: 0; }
+
+.contact p { margin: 0 0 12px; }
+.contact .big { font-family: var(--serif); font-size: 26px; }
+.contact .links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 20px; }
+
+footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-faint); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .intro { grid-template-columns: 1fr; gap: 28px; padding: 48px 0 40px; }
+  .intro .photo { order: -1; width: 112px; height: 140px; }
+  .intro h1 { font-size: 34px; }
+  .numbers { grid-template-columns: 1fr; }
+  .numbers div { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; }
+  .numbers div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .numbers b { font-size: 26px; min-width: 92px; }
+  .list li { grid-template-columns: 1fr; gap: 4px; }
+  .skills { grid-template-columns: 1fr; gap: 2px; }
+  .skills dd { margin-bottom: 12px; }
+  ol.log li { padding-left: 44px; }
+}
+</style>
 </head>
-<body class="font-sans antialiased text-gray-800">
+<body>
+<div class="wrap">
 
-    <nav class="fixed w-full bg-white shadow-sm z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <span class="text-xl font-bold text-blue-600">Alejandro Saez Soladana</span>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#about" class="nav-link text-gray-700 hover:text-blue-600">Sobre mí</a>
-                    <a href="#experience" class="nav-link text-gray-700 hover:text-blue-600">Experiencia</a>
-                    <a href="#projects" class="nav-link text-gray-700 hover:text-blue-600">Proyectos</a>
-                    <a href="#education" class="nav-link text-gray-700 hover:text-blue-600">Educación</a>
-                    <a href="#skills" class="nav-link text-gray-700 hover:text-blue-600">Habilidades</a>
-                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600">Contacto</a>
-                    <a href="en.html" class="text-gray-900 font-bold border border-gray-300 px-3 py-1 rounded hover:bg-gray-100 transition">
-                        EN
-                    </a>
-                </div>
-                <div class="md:hidden flex items-center">
-                    <button id="menu-btn" class="text-gray-700">
-                        <i data-feather="menu"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
+<header class="top">
+  <a class="mark" href="index.html">Alejandro Sáez</a>
+  <nav>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#formacion">Formación</a>
+    <a href="#contacto">Contacto</a>
+    <a class="lang" href="en.html" hreflang="en" lang="en" title="Read in English">EN</a>
+  </nav>
+</header>
 
-    <div id="mobile-menu" class="hidden fixed inset-0 bg-white z-40 pt-20 px-4">
-        <div class="flex flex-col space-y-4">
-            <a href="#about" class="text-lg text-gray-700 hover:text-blue-600">Sobre mí</a>
-            <a href="#experience" class="text-lg text-gray-700 hover:text-blue-600">Experiencia</a>
-            <a href="#projects" class="text-lg text-gray-700 hover:text-blue-600">Proyectos</a>
-            <a href="#education" class="text-lg text-gray-700 hover:text-blue-600">Educación</a>
-            <a href="#skills" class="text-lg text-gray-700 hover:text-blue-600">Habilidades</a>
-            <a href="#contact" class="text-lg text-gray-700 hover:text-blue-600">Contacto</a>
-            <a href="en.html" class="text-lg font-bold text-blue-600 hover:text-blue-800">EN 🇬🇧</a>
-        </div>
+<div class="intro">
+  <div>
+    <h1>Hago software, y últimamente le enseño a tomar sus propias decisiones.</h1>
+    <p>Soy Alex, ingeniero de software en Madrid. Pasé año y medio en <strong>NTT DATA</strong> trabajando en una aplicación web en Java para el sector público, y ahora estoy haciendo el <strong>máster en IA aplicada de la Universidad de Alcalá</strong>.</p>
+    <p>Llegué a la informática de pequeño, por los videojuegos, y en la universidad descubrí qué quería hacer de verdad con ella. Ahora mismo eso significa aprendizaje por refuerzo, redes neuronales escritas a mano en NumPy y pasar más tiempo del que me gustaría mirando curvas de entrenamiento.</p>
+    <span class="status">Busco prácticas del máster a partir de febrero de 2027.</span>
+  </div>
+  <img class="photo" src="static/FotoAlex.jpg" alt="Retrato de Alejandro Sáez">
+</div>
+
+<section id="proyectos">
+  <h2>Proyectos</h2>
+
+  <article class="feature">
+    <h3>Aterrizar en la Luna con aprendizaje por refuerzo</h3>
+    <p class="meta">Máster · Aprendizaje por Refuerzo e IA Generativa · 2026</p>
+    <p>El reto: entrenar a un agente para que pose una pequeña nave entre dos banderas. Tiene un motor principal debajo y dos propulsores laterales, cada encendido gasta combustible y estrellarse cuesta mucho más. Lo entrené con PPO (Stable-Baselines3) en el entorno LunarLander de Gymnasium, y la asignatura organizó un torneo público en el que todas las entregas se puntúan con los mismos 30 episodios.</p>
+
+    <figure>
+      <video src="static/lunar-lander.mp4" poster="static/lunar-lander-poster.jpg" autoplay muted loop playsinline controls></video>
+      <figcaption>El agente final en la semilla 42 del torneo: 269,7 puntos, en la plataforma en 225 pasos.</figcaption>
+    </figure>
+
+    <div class="numbers">
+      <div><b>286,4</b><span>recompensa media en los 30 episodios del torneo</span></div>
+      <div><b>30 / 30</b><span>aterrizajes, sin choques ni tiempos agotados</span></div>
+      <div><b>221</b><span>pasos de media por aterrizaje</span></div>
     </div>
 
-    <section id="hero" class="hero-bg text-white min-h-screen flex items-center relative overflow-hidden">
-        <div id="vanta-bg" class="absolute inset-0"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div data-aos="fade-right">
-                    <h1 class="text-4xl md:text-6xl font-bold mb-4">Alejandro Saez</h1>
-                    <h2 class="text-2xl md:text-3xl font-semibold text-blue-200 mb-6">Ingeniero de Software</h2>
-                    <p class="text-lg md:text-xl mb-8 max-w-lg">Apasionado por la IA y el Machine Learning con experiencia en desarrollo full-stack y resolución innovadora de problemas.</p>
-                    <div class="flex space-x-4">
-                        <a href="#contact" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-medium hover:bg-blue-50 transition">Contáctame</a>
-                        <a href="#about" class="border border-white text-white px-6 py-3 rounded-lg font-medium hover:bg-white hover:text-blue-600 transition">Saber más</a>
-                    </div>
-                </div>
-                <div data-aos="fade-left" class="flex justify-center">
-                    <div class="relative">
-                        <div class="w-64 h-64 md:w-80 md:h-80 bg-blue-100 rounded-full overflow-hidden border-4 border-white shadow-xl">
-                            <img src="static/FotoAlex.jpg" alt="Alejandro Saez" class="w-full h-full object-cover">
-                        </div>
-                        <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-lg shadow-lg">
-                            <div class="flex items-center">
-                                <i data-feather="award" class="text-blue-600 mr-2"></i>
-                                <span class="font-semibold text-gray-800">2~ Años</span>
-                            </div>
-                            <p class="text-sm text-gray-600">Experiencia</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <p>De lo que más orgulloso estoy es del proceso, más que de la cifra. Lo llevé como un cuaderno de experimentos:</p>
+    <ol class="log">
+      <li>La configuración estándar llegaba a unos 260 puntos, pero el registro de entrenamiento mostraba que el agente se pasaba casi todo el presupuesto flotando a salvo en lugar de aterrizar, y no descubría cómo posarse hasta los 800k pasos.</li>
+      <li>Añadí decaimiento del learning rate, elegí los checkpoints con semillas de validación separadas y reproduje en local la evaluación del torneo para conocer la puntuación antes de entregar. 278 puntos.</li>
+      <li>Un solo episodio hundía la media: la nave tocaba suelo fuera de la plataforma y seguía encendiendo un propulsor lateral sin parar para llegar a ella. Una pequeña penalización, solo durante el entrenamiento, por agotar el tiempo y por cada paso de más lo arregló. 286 puntos y todos los episodios aterrizados.</li>
+      <li>Mi hipótesis de que un factor de descuento más bajo haría que aterrizase antes era falsa: los episodios se alargaron, porque también reduce el peso del premio por aterrizar. Dejé el resultado en el cuaderno igualmente.</li>
+      <li>Tres ajustes finos más y un análisis de lo que pasa tras tocar suelo se quedaron a menos de un punto del mejor modelo, así que elegí el final con 200 semillas reservadas que nunca había visto.</li>
+    </ol>
+    <p class="tags">Python · PPO · Stable-Baselines3 · Gymnasium · reward shaping · diseño de experimentos</p>
+  </article>
 
-    <section id="about" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Sobre Mí</h2>
-                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white p-8 rounded-xl shadow-md" data-aos="fade-up">
-                    <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-full mr-4">
-                            <i data-feather="user" class="text-blue-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold">Perfil</h3>
-                    </div>
-                    <p class="text-gray-600">Entusiasta de la programación y la tecnología de software con un profundo interés en la Inteligencia Artificial y el Machine Learning. Apasionado por aprender y crecer junto con la evolución constante de estos campos.</p>
-                </div>
-                
-                <div class="bg-white p-8 rounded-xl shadow-md" data-aos="fade-up" data-aos-delay="100">
-                    <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-full mr-4">
-                            <i data-feather="globe" class="text-blue-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold">Idiomas</h3>
-                    </div>
-                    <div class="space-y-3">
-                        <div>
-                            <h4 class="font-medium">Español</h4>
-                            <p class="text-gray-600">Nativo</p>
-                        </div>
-                        <div>
-                            <h4 class="font-medium">Inglés</h4>
-                            <p class="text-gray-600">C1 - 103 TOEFL</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-white p-8 rounded-xl shadow-md" data-aos="fade-up" data-aos-delay="200">
-                    <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-full mr-4">
-                            <i data-feather="info" class="text-blue-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold">Info Adicional</h3>
-                    </div>
-                    <div class="space-y-3">
-                        <div class="flex items-center">
-                            <i data-feather="map-pin" class="text-blue-600 mr-2"></i>
-                            <span class="text-gray-600">San Marino, Madrid 28022</span>
-                        </div>
-                        <div class="flex items-center">
-                            <i data-feather="navigation" class="text-blue-600 mr-2"></i>
-                            <span class="text-gray-600">Carnet de Conducir Europeo B</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <article class="feature">
+    <h3>Redes neuronales desde cero, sin frameworks</h3>
+    <p class="meta">Máster · Redes Neuronales y Aprendizaje Profundo · 2026</p>
+    <p>Todo escrito en NumPy, sin PyTorch ni TensorFlow: funciones de activación y un softmax numéricamente estable, la propagación hacia delante de un perceptrón multicapa, la entropía cruzada binaria y backpropagation para una red de cualquier profundidad. Antes de fiarme de los gradientes los comprobé con diferencias finitas (error relativo máximo del orden de 10⁻⁹).</p>
+    <p>Encima de eso implementé SGD, momentum, RMSprop y Adam con la misma interfaz y los puse a competir en el mismo problema, repetí el experimento de inicialización de Xavier frente a pesos mal escalados y comparé L2, early stopping, dropout y un learning rate con cosine annealing.</p>
+    <figure class="light">
+      <img src="static/optimizer-race.png" alt="Pérdida de validación durante 120 épocas para SGD, momentum, RMSprop y Adam en el conjunto de las dos lunas" loading="lazy">
+      <figcaption>La misma red, los mismos datos y cuatro optimizadores. Adam y momentum se asientan; RMSprop no llega a hacerlo con ese learning rate.</figcaption>
+    </figure>
+    <p class="tags">Python · NumPy · backpropagation · Adam · RMSprop · inicialización de Xavier · L2 · dropout</p>
+  </article>
 
-    <section id="experience" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Experiencia Profesional</h2>
-                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
-            </div>
-            
-            <div class="relative">
-                <div class="absolute h-full border-l-2 border-blue-200 left-4 md:left-1/2 transform -translate-x-1/2"></div>
-                
-                <div class="space-y-12">
-                    <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-8" data-aos="fade-up">
-                        <div class="md:col-start-2 md:pl-8">
-                            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
-                                <h3 class="text-xl font-bold text-gray-900 mb-2">NTT DATA</h3>
-                                <div class="flex items-center text-gray-600 mb-4">
-                                    <i data-feather="calendar" class="mr-2"></i>
-                                    <span>Feb 2024 - Ago 2025</span>
-                                </div>
-                                <p class="text-gray-700 mb-4">Trabajé para NTT Data desarrollando una aplicación basada en Java y HTML para el sector público.</p>
-                                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                    <li>Desarrollo de habilidades en bases de datos y codificación</li>
-                                    <li>Experiencia en desarrollo Frontend</li>
-                                    <li>Experiencia en gestión de datos</li>
-                                    <li>Mejora de habilidades de trabajo en equipo</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="hidden md:block md:col-start-1 md:row-start-1 md:text-right md:pr-8">
-                            <h4 class="text-lg font-semibold text-blue-600">Desarrollador de Software</h4>
-                            <div class="mt-2">
-                                <span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">Java</span>
-                                <span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">HTML</span>
-                                <span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">Bases de datos</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-8" data-aos="fade-up" data-aos-delay="100">
-                        <div class="md:col-start-1 md:pr-8">
-                            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
-                                <h3 class="text-xl font-bold text-gray-900 mb-2">Proyectos Personales</h3>
-                                <div class="space-y-6">
-                                    <div>
-                                        <h4 class="font-semibold text-gray-800">Trabajo de Fin de Grado</h4>
-                                        <p class="text-gray-600">"Generación de huellas dactilares sintéticas usando IA." Modelos desarrollados con CNN y MLP.</p>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-semibold text-gray-800">Predictor de Nueva Estación Metro Madrid</h4>
-                                        <p class="text-gray-600">Predicción de la ubicación de nuevas estaciones de metro en Madrid utilizando análisis espacial y machine learning.</p>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-semibold text-gray-800">Pathfinding en Unity</h4>
-                                        <p class="text-gray-600">Creación de un sistema para búsqueda de rutas inteligente dentro de un entorno de juego usando MLAgents.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="hidden md:block md:col-start-2 md:row-start-1 md:pl-8">
-                            <h4 class="text-lg font-semibold text-blue-600">Proyectos de IA y ML</h4>
-                            <div class="mt-2">
-                                <span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">TensorFlow</span>
-                                <span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">CNN</span>
-                                <span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">MLP</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <ul class="list">
+    <li>
+      <span class="when">Personal</span>
+      <div>
+        <h4>EvoPendulum</h4>
+        <p>Una simulación de vida artificial: agentes con pequeñas redes neuronales aprenden desde cero a esquivar péndulos dobles caóticos, evolucionados con un algoritmo genético hecho por mí. Se puede ver en tiempo real cómo se activa el "cerebro" de cada agente.</p>
+        <p class="tags">Unity · C# · neuroevolución · <a href="https://asaezs.github.io/EvoPendulum/">Demo en vivo</a> · <a href="https://github.com/asaezs/EvoPendulum">Código</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="when">Personal</span>
+      <div>
+        <h4>MandelbrotGPU</h4>
+        <p>Un explorador de fractales interactivo que calcula y dibuja el conjunto de Mandelbrot íntegramente en la GPU con shaders GLSL, con doble precisión para zooms profundos y renderizado progresivo.</p>
+        <p class="tags">Python · PyOpenGL · GLSL · <a href="https://github.com/asaezs/MandelbrotGPU">Código</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="when">Personal</span>
+      <div>
+        <h4>El diccionario de colores de Sanzo Wada</h4>
+        <p>Una versión digital del clásico libro de combinaciones de color de Sanzo Wada, para explorar, filtrar y copiar paletas. JavaScript puro, así que el filtrado es instantáneo.</p>
+        <p class="tags">HTML · CSS · JavaScript · <a href="https://asaezs.github.io/DictionaryColors">Web</a> · <a href="https://github.com/asaezs/DictionaryColors">Código</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="when">2024 – 2025</span>
+      <div>
+        <h4>Huellas dactilares sintéticas con IA</h4>
+        <p>Mi Trabajo de Fin de Grado, desarrollado a la vez que trabajaba en NTT DATA y defendido en 2025: generación de imágenes sintéticas de huellas dactilares con modelos CNN y MLP.</p>
+      </div>
+    </li>
+    <li>
+      <span class="when">Universidad</span>
+      <div>
+        <h4>¿Dónde debería ir la próxima estación de metro de Madrid?</h4>
+        <p>Análisis espacial y machine learning para predecir buenas ubicaciones para nuevas estaciones del Metro de Madrid.</p>
+      </div>
+    </li>
+    <li>
+      <span class="when">Universidad</span>
+      <div>
+        <h4>Agentes de pathfinding en Unity</h4>
+        <p>Agentes que aprenden a orientarse en el entorno de un juego, entrenados con Unity ML-Agents.</p>
+      </div>
+    </li>
+  </ul>
+  <p style="margin-top:28px"><a href="https://github.com/asaezs">Más en GitHub</a></p>
+</section>
 
-    <section id="projects" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Proyectos Destacados</h2>
-                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
-            </div>
+<section id="experiencia">
+  <h2>Experiencia</h2>
+  <ul class="list">
+    <li>
+      <span class="when">2024 – 2025</span>
+      <div>
+        <h4>Ingeniero junior</h4>
+        <div class="where">NTT DATA · de febrero de 2024 a agosto de 2025</div>
+        <p>Desarrollo full-stack de una aplicación web masiva en Java para el Ministerio para la Transición Ecológica y el Reto Demográfico (MITERD), en un equipo de cuatro desarrolladores, tres personas de calidad y dos líderes.</p>
+        <p style="margin-top:10px">Implanté las pruebas unitarias con JUnit en toda la aplicación, propuse y probé un modelo ágil para coordinar mejor al equipo y corregí cientos de bugs por el camino. En el día a día: Java en Eclipse, Oracle SQL Developer, Git y Azure DevOps.</p>
+      </div>
+    </li>
+  </ul>
+</section>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
-                    <img src="static/Pantalla.png" alt="Simulación EvoPendulum" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">EvoPendulum</h3>
-                        <div class="flex flex-wrap gap-2 my-4">
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Unity</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">C#</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Neuroevolución</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Algoritmos Genéticos</span>
-                        </div>
-                        <p class="text-gray-600 mb-6">
-                            Una simulación de vida artificial donde agentes con redes neuronales aprenden desde cero a esquivar péndulos dobles caóticos. Incluye un algoritmo genético personalizado y un visualizador de "cerebro" en tiempo real.
-                        </p>
-                        <div class="flex gap-4">
-                            <a href="https://asaezs.github.io/EvoPendulum/" target="_blank" class="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition">
-                                Demo en Vivo
-                            </a>
-                            <a href="https://github.com/asaezs/EvoPendulum" target="_blank" class="border border-blue-600 text-blue-600 px-5 py-2 rounded-lg font-medium hover:bg-blue-50 transition">
-                                Ver Proyecto
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<section id="formacion">
+  <h2>Formación</h2>
+  <ul class="list">
+    <li>
+      <span class="when">2026 – 2027</span>
+      <div>
+        <h4>Máster en Aplicaciones de la IA a la Industria y las Comunicaciones</h4>
+        <div class="where">Universidad de Alcalá</div>
+        <p>Machine learning, redes neuronales y deep learning, aprendizaje por refuerzo e IA generativa, visión por computador, fusión multisensorial e IoT, optimización e IA para procesamiento de señales.</p>
+      </div>
+    </li>
+    <li>
+      <span class="when">2020 – 2025</span>
+      <div>
+        <h4>Grado en Ingeniería del Software</h4>
+        <div class="where">Universidad Politécnica de Madrid</div>
+        <p>Especialización en inteligencia artificial y machine learning.</p>
+      </div>
+    </li>
+    <li>
+      <span class="when">2019 – 2020</span>
+      <div>
+        <h4>Ingeniería de las Tecnologías de la Información Geoespacial, primer curso</h4>
+        <div class="where">Universidad Politécnica de Madrid</div>
+        <p>Análisis de datos geoespaciales y sistemas de información, antes de pasarme al software.</p>
+      </div>
+    </li>
+  </ul>
+</section>
 
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
-                    <img src="static/ZoomALaIzq.png" alt="Sección render de Mandelbrot" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">MandelbrotGPU</h3>
-                        <div class="flex flex-wrap gap-2 my-4">
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Python</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">PyOpenGL</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">GLSL</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">GPGPU</span>
-                        </div>
-                        <p class="text-gray-600 mb-6">
-                            Un explorador de fractales interactivo que calcula y renderiza el conjunto de Mandelbrot 100% en la GPU usando shaders GLSL. Implementa zoom "infinito" con precisión de 64 bits (doble) y renderizado progresivo para un rendimiento óptimo.
-                        </p>
-                        <div class="flex gap-4">
-                            <a href="https://github.com/asaezs/MandelbrotGPU" target="_blank" class="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition">
-                                Ver Proyecto
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<section id="herramientas">
+  <h2>Con qué trabajo</h2>
+  <dl class="skills">
+    <dt>Lenguajes</dt><dd>Python, Java, C#, C++, JavaScript, SQL, HTML/CSS, GLSL</dd>
+    <dt>Machine learning</dt><dd>NumPy, Stable-Baselines3, Gymnasium, TensorFlow, scikit-learn, redes neuronales, algoritmos genéticos</dd>
+    <dt>Ingeniería</dt><dd>Git, Azure DevOps, JUnit, Eclipse, SQL Developer, metodologías ágiles, MongoDB, Unity, OpenGL</dd>
+    <dt>Idiomas</dt><dd>Español (nativo), inglés (C1, TOEFL 103)</dd>
+  </dl>
+</section>
 
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden" data-aos="fade-up">
-                    <img src="static/SanzoWadaCover.png" alt="Diccionario de Colores Sanzo Wada" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Sanzo Wada: Color Dictionary</h3>
-                        <div class="flex flex-wrap gap-2 my-4">
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">HTML/CSS</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Vanilla JS</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Teoría del Color</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Diseño UI</span>
-                        </div>
-                        <p class="text-gray-600 mb-6">
-                            Una adaptación digital interactiva de la famosa obra de Sanzo Wada. He creado un visualizador que permite explorar, filtrar y copiar combinaciones de colores históricas. Implementado con JavaScript puro para un filtrado instantáneo y un diseño minimalista.
-                        </p>
-                        <div class="flex gap-4">
-                            <a href="https://asaezs.github.io/DictionaryColors" target="_blank" class="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition">
-                                Ver Web
-                            </a>
-                            <a href="https://github.com/asaezs/DictionaryColors" target="_blank" class="border border-blue-600 text-blue-600 px-5 py-2 rounded-lg font-medium hover:bg-blue-50 transition">
-                                Código
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<section id="contacto" class="contact">
+  <h2>Contacto</h2>
+  <p>La forma más rápida de hablar conmigo es por correo,</p>
+  <p class="big"><a href="mailto:alexsaezs01@gmail.com">alexsaezs01@gmail.com</a></p>
+  <p>o por teléfono en el <a href="tel:+34655027847">+34 655 027 847</a>.</p>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/alejandro-saez-soladana/">LinkedIn</a>
+    <a href="https://github.com/asaezs">GitHub</a>
+  </div>
+</section>
 
-            </div>
-        </div>
-    </section>
+<footer>© 2026 Alejandro Sáez Soladana</footer>
 
-    <section id="education" class="py-20 bg-white"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Educación</h2>
-                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
-            </div>
-            
-            <div class="max-w-3xl mx-auto">
-                <div class="relative pl-12">
-                    <div class="absolute h-full border-l-2 border-blue-200 left-4"></div>
-                    
-                    <div class="relative mb-12 timeline-item" data-aos="fade-up">
-                        <div class="bg-gray-50 p-6 rounded-lg shadow-sm"> <h3 class="text-xl font-bold text-gray-900 mb-2">Universidad Politécnica de Madrid</h3>
-                            <div class="flex items-center text-gray-600 mb-4">
-                                <i data-feather="calendar" class="mr-2"></i>
-                                <span>2020 - 2025</span>
-                            </div>
-                            <p class="text-gray-700 mb-2">Ingeniería de Software</p>
-                            <p class="text-gray-600">Especializado en Inteligencia Artificial y aplicaciones de Machine Learning.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="relative mb-12 timeline-item" data-aos="fade-up" data-aos-delay="100">
-                        <div class="bg-gray-50 p-6 rounded-lg shadow-sm"> <h3 class="text-xl font-bold text-gray-900 mb-2">Universidad Politécnica de Madrid</h3>
-                            <div class="flex items-center text-gray-600 mb-4">
-                                <i data-feather="calendar" class="mr-2"></i>
-                                <span>2019 - 2020</span>
-                            </div>
-                            <p class="text-gray-700 mb-2">Ingeniería de las Tecnologías de la Información Geoespacial</p>
-                            <p class="text-gray-600">Año fundamental enfocado en análisis de datos geoespaciales y sistemas de información.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="skills" class="py-20 bg-gray-50"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Habilidades Técnicas</h2>
-                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-xl shadow-sm skill-card transition duration-300" data-aos="fade-up"> <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-full mr-4">
-                            <i data-feather="code" class="text-blue-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold">Lenguajes de Programación</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Python</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Java</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">C++</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">HTML</span>
-                    </div>
-                </div>
-                
-                <div class="bg-white p-6 rounded-xl shadow-sm skill-card transition duration-300" data-aos="fade-up" data-aos-delay="100"> <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-full mr-4">
-                            <i data-feather="cpu" class="text-blue-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold">Machine Learning & IA</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">TensorFlow</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Scikit-learn</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">CNN</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">MLP</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">BioInspired Algorithms</span>
-                    </div>
-                </div>
-                
-                <div class="bg-white p-6 rounded-xl shadow-sm skill-card transition duration-300" data-aos="fade-up" data-aos-delay="200"> <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-full mr-4">
-                            <i data-feather="git-merge" class="text-blue-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold">Prácticas Ágiles</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Git</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Azure DevOps</span>
-                    </div>
-                </div>
-                
-                <div class="bg-white p-6 rounded-xl shadow-sm skill-card transition duration-300" data-aos="fade-up"> <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-full mr-4">
-                            <i data-feather="database" class="text-blue-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold">Bases de Datos</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">SQL</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">MongoDB</span>
-                    </div>
-                </div>
-                
-                <div class="bg-white p-6 rounded-xl shadow-sm skill-card transition duration-300" data-aos="fade-up" data-aos-delay="100"> <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-full mr-4">
-                            <i data-feather="users" class="text-blue-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold">Habilidades Sociales</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Comunicación</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Trabajo en Equipo</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Aprendizaje Rápido</span>
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Actitud Positiva</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="py-20 bg-gray-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl font-bold mb-4">Contáctame</h2>
-                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div data-aos="fade-right">
-                    <h3 class="text-xl font-semibold mb-6">Información de Contacto</h3>
-                    <div class="space-y-6">
-                        <div class="flex items-start">
-                            <div class="bg-blue-600 p-3 rounded-full mr-4">
-                                <i data-feather="mail" class="text-white"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-medium">Correo</h4>
-                                <a href="mailto:alexsaezs01@gmail.com" class="text-blue-300 hover:text-blue-200">alexsaezs01@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <div class="bg-blue-600 p-3 rounded-full mr-4">
-                                <i data-feather="phone" class="text-white"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-medium">Teléfono</h4>
-                                <a href="tel:+34655027847" class="text-blue-300 hover:text-blue-200">+34 655 027 847</a>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <div class="bg-blue-600 p-3 rounded-full mr-4">
-                                <i data-feather="map-pin" class="text-white"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-medium">Ubicación</h4>
-                                <a href="https://maps.app.goo.gl/rAmBWejsQU68CpvP9" class="text-blue-300 hover:text-blue-200">San Marino, Madrid 28022</a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-10">
-                        <h3 class="text-xl font-semibold mb-6">Conecta conmigo</h3>
-                        <div class="flex space-x-4">
-                            <a href="https://www.linkedin.com/in/alejandro-saez-soladana/" class="bg-gray-800 hover:bg-gray-700 p-3 rounded-full transition">
-                                <i data-feather="linkedin"></i>
-                            </a>
-                            <a href="https://github.com/asaezs" class="bg-gray-800 hover:bg-gray-700 p-3 rounded-full transition">
-                                <i data-feather="github"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="large" data-theme="dark" data-type="HORIZONTAL" data-vanity="alejandro-saez-soladana" data-version="v1"><a class="badge-base__link LI-simple-link" href="https://dk.linkedin.com/in/alejandro-saez-soladana/en?trk=profile-badge"></a></div>
-              
-              
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-gray-900 border-t border-gray-800 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-4 md:mb-0">
-                    <span class="text-xl font-bold text-white">Alejandro Saez</span>
-                    <p class="text-gray-400 mt-1">Ingeniero de Software & Entusiasta de la IA</p>
-                </div>
-                <div class="flex space-x-6">
-                    <a href="https://www.linkedin.com/in/alejandro-saez-soladana/" class="text-gray-400 hover:text-white transition">
-                        <i data-feather="linkedin"></i>
-                    </a>
-                    <a href="https://github.com/asaezs" class="text-gray-400 hover:text-white transition">
-                        <i data-feather="github"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="mt-8 text-center text-gray-500 text-sm">
-                <p>© 2025 Alejandro Saez. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
-    
-    <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
-
-    <script src="script.js"></script>
+</div>
 </body>
-
 </html>
