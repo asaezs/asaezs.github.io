@@ -225,10 +225,16 @@ footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-faint); }
 
   <article class="feature">
     <h3>Huellas dactilares sintéticas con IA</h3>
-    <p class="meta">Trabajo de Fin de Grado · Universidad Politécnica de Madrid · 2024–2025</p>
-    <p>Las huellas dactilares reales son datos biométricos: difíciles de conseguir en cantidad y delicados de compartir. Mi TFG aborda ese problema generando huellas sintéticas con inteligencia artificial, usando modelos basados en redes convolucionales (CNN) y perceptrones multicapa (MLP).</p>
-    <p>Lo desarrollé a la vez que trabajaba en NTT DATA y lo defendí en 2025. La memoria completa está publicada en mi perfil de LinkedIn.</p>
-    <p class="tags">Python · TensorFlow · CNN · MLP · datos sintéticos · biometría · <a href="https://www.linkedin.com/in/alejandro-saez-soladana/">Ver el TFG en LinkedIn</a></p>
+    <p class="meta">Trabajo de Fin de Grado · Universidad Politécnica de Madrid · 2024–2025 · Calificación: 10</p>
+    <p>Las huellas dactilares reales son escasas, caras de conseguir y delicadas por privacidad. La idea del TFG era un modelo que, a partir de un vector de 32 parámetros (tipo de dedo, densidad de crestas, cicatrices…), generase la imagen de la huella correspondiente.</p>
+    <div class="numbers">
+      <div><b>4.133</b><span>huellas en un dataset propio creado desde cero</span></div>
+      <div><b>32</b><span>parámetros de entrada que controlan cada huella</span></div>
+      <div><b>MLP → CNN</b><span>de un perceptrón a un decodificador convolucional</span></div>
+    </div>
+    <p>Para crear el dataset escribí un script en Python con PyAutoGUI que manejaba la interfaz de SFinGe, la herramienta de la Universidad de Bolonia, y guardaba cada imagen junto a su vector de parámetros. Después entrené con TensorFlow y Keras distintas arquitecturas, desde un MLP hasta una CNN profunda que funciona como decodificador.</p>
+    <p>La CNN final aprendió la forma, la posición y las características generales que marcan los parámetros, pero las crestas y valles individuales salían difuminados. En la memoria analizo por qué (la función de pérdida, la capacidad del modelo y el tamaño del dataset) y propongo como siguiente paso arquitecturas tipo U-Net y GANs. Lo desarrollé a la vez que trabajaba en NTT DATA y lo defendí en 2025 con un 10.</p>
+    <p class="tags">Python · TensorFlow · Keras · scikit-learn · PyAutoGUI · CNN · MLP · <a href="https://www.linkedin.com/in/alejandro-saez-soladana/">Ver el TFG en LinkedIn</a></p>
   </article>
 
   <ul class="list">
