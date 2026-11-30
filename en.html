@@ -225,10 +225,16 @@ footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-faint); }
 
   <article class="feature">
     <h3>Synthetic fingerprints with AI</h3>
-    <p class="meta">Bachelor's thesis · Universidad Politécnica de Madrid · 2024–2025</p>
-    <p>Real fingerprints are biometric data: hard to collect in volume and sensitive to share. My thesis tackles that by generating synthetic fingerprints with AI, using models built on convolutional networks (CNN) and multilayer perceptrons (MLP).</p>
-    <p>I built it alongside my job at NTT DATA and defended it in 2025. The full thesis is published on my LinkedIn profile.</p>
-    <p class="tags">Python · TensorFlow · CNN · MLP · synthetic data · biometrics · <a href="https://www.linkedin.com/in/alejandro-saez-soladana/">Read the thesis on LinkedIn</a></p>
+    <p class="meta">Bachelor's thesis · Universidad Politécnica de Madrid · 2024–2025 · Grade: 10/10</p>
+    <p>Real fingerprints are scarce, expensive to collect and sensitive to share. The idea behind my thesis was a model that takes a vector of 32 parameters (finger type, ridge density, scars…) and generates the matching fingerprint image.</p>
+    <div class="numbers">
+      <div><b>4,133</b><span>fingerprints in a dataset I built from scratch</span></div>
+      <div><b>32</b><span>input parameters controlling each print</span></div>
+      <div><b>MLP → CNN</b><span>from a perceptron to a convolutional decoder</span></div>
+    </div>
+    <p>To build the dataset I wrote a Python script with PyAutoGUI that drove the interface of SFinGe, the University of Bologna's generator, and saved every image with its parameter vector. Then I trained several architectures with TensorFlow and Keras, from an MLP up to a deep CNN that works as a decoder.</p>
+    <p>The final CNN learned the shape, position and overall features set by the parameters, but individual ridges and valleys came out blurred. The thesis analyses why (the loss function, model capacity and dataset size) and proposes U-Net style architectures and GANs as next steps. I built it alongside my job at NTT DATA and defended it in 2025 with a grade of 10/10.</p>
+    <p class="tags">Python · TensorFlow · Keras · scikit-learn · PyAutoGUI · CNN · MLP · <a href="https://www.linkedin.com/in/alejandro-saez-soladana/">Read the thesis on LinkedIn</a></p>
   </article>
 
   <ul class="list">
