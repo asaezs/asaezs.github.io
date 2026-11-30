@@ -10,29 +10,29 @@
 <link rel="icon" type="image/x-icon" href="static/LogoAZ.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #f6f3ec;
-  --paper-2: #ece7db;
-  --ink: #1d1c1a;
-  --ink-soft: #55524b;
-  --ink-faint: #8a857a;
-  --rule: #d6d0c2;
-  --accent: #a8431f;
-  --serif: "Newsreader", Georgia, serif;
-  --sans: "IBM Plex Sans", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --paper: #f7f8f6;
+  --paper-2: #eceeeb;
+  --ink: #16191b;
+  --ink-soft: #4a5157;
+  --ink-faint: #7c858b;
+  --rule: #dce0e1;
+  --accent: #1f6f5c;
+  --serif: "Schibsted Grotesk", system-ui, sans-serif;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #161513;
-    --paper-2: #201f1c;
-    --ink: #e9e5dc;
-    --ink-soft: #b3ada1;
-    --ink-faint: #7f7a70;
-    --rule: #34322d;
-    --accent: #e08a62;
+    --paper: #111518;
+    --paper-2: #1a1f23;
+    --ink: #e4e8ea;
+    --ink-soft: #a9b1b6;
+    --ink-faint: #737c82;
+    --rule: #283035;
+    --accent: #6cc4a8;
   }
 }
 * { box-sizing: border-box; }
@@ -55,7 +55,7 @@ header.top {
   display: flex; justify-content: space-between; align-items: baseline;
   padding: 28px 0 0; gap: 16px; flex-wrap: wrap;
 }
-.top .mark { font-family: var(--serif); font-size: 20px; color: var(--ink); text-decoration: none; }
+.top .mark { font-family: var(--serif); font-weight: 600; font-size: 19px; color: var(--ink); text-decoration: none; }
 .top nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
 .top nav a { color: var(--ink-soft); text-decoration: none; }
 .top nav a:hover { color: var(--accent); }
@@ -66,8 +66,8 @@ header.top {
   padding: 72px 0 56px; border-bottom: 1px solid var(--rule);
 }
 .intro h1 {
-  font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.15;
-  margin: 0 0 24px; letter-spacing: -0.01em;
+  font-family: var(--serif); font-weight: 600; font-size: 42px; line-height: 1.12;
+  margin: 0 0 24px; letter-spacing: -0.025em;
 }
 .intro p { margin: 0 0 16px; color: var(--ink-soft); }
 .intro p strong { color: var(--ink); font-weight: 500; }
@@ -80,10 +80,10 @@ header.top {
 section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
 section:last-of-type { border-bottom: 0; }
 h2 {
-  font-family: var(--serif); font-weight: 400; font-style: italic;
-  font-size: 26px; margin: 0 0 32px; color: var(--ink);
+  font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em;
+  font-size: 24px; margin: 0 0 32px; color: var(--ink);
 }
-h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.25; margin: 0 0 6px; }
+h3 { font-family: var(--serif); font-weight: 600; font-size: 23px; letter-spacing: -0.01em; line-height: 1.25; margin: 0 0 6px; }
 .meta { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); margin: 0 0 18px; letter-spacing: 0.02em; }
 
 .feature { margin-bottom: 64px; }
@@ -101,7 +101,7 @@ figcaption { font-size: 14px; color: var(--ink-faint); margin-top: 10px; }
 }
 .numbers div { padding: 16px 0; }
 .numbers div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
-.numbers b { display: block; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; }
+.numbers b { display: block; font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.1; }
 .numbers span { font-size: 14px; color: var(--ink-soft); }
 
 ol.log { list-style: none; padding: 0; margin: 8px 0 24px; counter-reset: v; }
@@ -125,7 +125,7 @@ ol.log li:nth-child(5)::before { content: "v4–5"; }
 }
 .list li:first-child { border-top: 0; padding-top: 0; }
 .list .when { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); padding-top: 4px; }
-.list h4 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 0 0 4px; line-height: 1.3; }
+.list h4 { font-family: var(--serif); font-weight: 600; font-size: 19px; margin: 0 0 4px; line-height: 1.3; }
 .list p { margin: 0; color: var(--ink-soft); }
 .list p.tags { margin-top: 8px; color: var(--ink-faint); }
 .list .where { color: var(--ink-soft); font-size: 15px; margin-bottom: 6px; }
@@ -135,7 +135,7 @@ ol.log li:nth-child(5)::before { content: "v4–5"; }
 .skills dd { margin: 0; }
 
 .contact p { margin: 0 0 12px; }
-.contact .big { font-family: var(--serif); font-size: 26px; }
+.contact .big { font-family: var(--serif); font-weight: 600; font-size: 24px; }
 .contact .links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 20px; }
 
 footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-faint); }
@@ -223,6 +223,14 @@ footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-faint); }
     <p class="tags">Python · NumPy · backpropagation · Adam · RMSprop · inicialización de Xavier · L2 · dropout</p>
   </article>
 
+  <article class="feature">
+    <h3>Huellas dactilares sintéticas con IA</h3>
+    <p class="meta">Trabajo de Fin de Grado · Universidad Politécnica de Madrid · 2024–2025</p>
+    <p>Las huellas dactilares reales son datos biométricos: difíciles de conseguir en cantidad y delicados de compartir. Mi TFG aborda ese problema generando huellas sintéticas con inteligencia artificial, usando modelos basados en redes convolucionales (CNN) y perceptrones multicapa (MLP).</p>
+    <p>Lo desarrollé a la vez que trabajaba en NTT DATA y lo defendí en 2025. La memoria completa está publicada en mi perfil de LinkedIn.</p>
+    <p class="tags">Python · TensorFlow · CNN · MLP · datos sintéticos · biometría · <a href="https://www.linkedin.com/in/alejandro-saez-soladana/">Ver el TFG en LinkedIn</a></p>
+  </article>
+
   <ul class="list">
     <li>
       <span class="when">Personal</span>
@@ -246,13 +254,6 @@ footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-faint); }
         <h4>El diccionario de colores de Sanzo Wada</h4>
         <p>Una versión digital del clásico libro de combinaciones de color de Sanzo Wada, para explorar, filtrar y copiar paletas. JavaScript puro, así que el filtrado es instantáneo.</p>
         <p class="tags">HTML · CSS · JavaScript · <a href="https://asaezs.github.io/DictionaryColors">Web</a> · <a href="https://github.com/asaezs/DictionaryColors">Código</a></p>
-      </div>
-    </li>
-    <li>
-      <span class="when">2024 – 2025</span>
-      <div>
-        <h4>Huellas dactilares sintéticas con IA</h4>
-        <p>Mi Trabajo de Fin de Grado, desarrollado a la vez que trabajaba en NTT DATA y defendido en 2025: generación de imágenes sintéticas de huellas dactilares con modelos CNN y MLP.</p>
       </div>
     </li>
     <li>
